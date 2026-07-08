@@ -2,10 +2,10 @@
 
 namespace Database\Factories;
 
+use App\Models\Role;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Str;
 
 /**
  * @extends Factory<User>
@@ -25,11 +25,18 @@ class UserFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => fake()->name(),
+            'nombre_completo' => fake()->name(),
+            'tipo_documento' => 'CC',
+            'identificacion' => fake()->unique()->numerify('##########'),
+            'fecha_nacimiento' => fake()->date(),
             'email' => fake()->unique()->safeEmail(),
-            'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
-            'remember_token' => Str::random(10),
+            'verificado' => true,
+            'token_verificacion' => null,
+            'user_name' => fake()->unique()->userName(),
+            'foto_perfil' => null,
+            'rol_id' => Role::firstOrCreate(['nombre' => 'cliente'])->id,
+            'estado' => 1,
         ];
     }
 
@@ -39,7 +46,7 @@ class UserFactory extends Factory
     public function unverified(): static
     {
         return $this->state(fn (array $attributes) => [
-            'email_verified_at' => null,
+            'verificado' => false,
         ]);
     }
 }

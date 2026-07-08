@@ -1,0 +1,12 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # Redirigir de manera interna todo el tráfico a la carpeta public
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+# Bloquear acceso al archivo .env por seguridad
+<Files .env>
+    Order allow,deny
+    Deny from all
+</Files>
